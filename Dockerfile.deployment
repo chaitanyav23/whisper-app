@@ -1,0 +1,37 @@
+# Use NVIDIA CUDA base image
+FROM nvidia/cuda:12.8.0-runtime-ubuntu24.04
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3.12 \
+    python3.12-venv \
+    python3-pip \
+    ffmpeg \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create virtual environment
+RUN python3.12 -m venv venv
+ENV PATH="/app/venv/bin:$PATH"
+
+# Install PyTorch with CUDA support
+RUN pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+
+# Install whisperx
+RUN pip install whisperx
+
+# Copy requirements and install backend dependencies
+COPY backend/requirements.txt .
+RUN pip install -r requirements.txt
+
+# Copy the rest of the application
+COPY . .
+
+# Expose port
+EXPOSE 7860
+
+# Run the application
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "7860"]

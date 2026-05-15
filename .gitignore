@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+whisper_trial/
+venv/
+
+# Node
+node_modules/
+.next/
+
+# Environment/secrets
+.env
+frontend/.env.local
+backend/firebase-key.json
+
+# Audio / outputs
+*.wav
+*.mp3
+exports/
+*.csv
+*.srt
+*.json
+
+# Model/cache
+.cache/
+models/
+*.pt
+
+# OS
+.DS_Store
